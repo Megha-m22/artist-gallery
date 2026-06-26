@@ -1,0 +1,147 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+
+export default function GalleryPage() {
+  const filters = [
+    "All",
+    "Abstract",
+    "Nature",
+    "Portrait",
+    "Landscape",
+    "Contemporary",
+  ];
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
+  const artworks = [
+    {
+      title: "Golden Horizon",
+      category: "Abstract",
+      image: "/artworks/art1.jpg",
+      slug: "golden-horizon",
+    },
+    {
+      title: "Silent Bloom",
+      category: "Nature",
+      image: "/artworks/art2.jpg",
+      slug: "silent-bloom",
+    },
+    {
+      title: "Whispers",
+      category: "Contemporary",
+      image: "/artworks/art3.jpg",
+      slug: "whispers",
+    },
+    {
+      title: "Autumn Light",
+      category: "Landscape",
+      image: "/artworks/art1.jpg",
+      slug: "autumn-light",
+    },
+    {
+      title: "Soul Reflection",
+      category: "Portrait",
+      image: "/artworks/art2.jpg",
+      slug: "soul-reflection",
+    },
+    {
+      title: "Dreamscape",
+      category: "Abstract",
+      image: "/artworks/art3.jpg",
+      slug: "dreamscape",
+    },
+  ];
+  const filteredArtworks = artworks.filter((art) => {
+  const matchesCategory =
+    selectedCategory === "All" ||
+    art.category === selectedCategory;
+
+  const matchesSearch =
+    art.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
+
+  return (
+    <>
+      <Navbar />
+
+      <section className="min-h-screen px-10 py-20">
+
+        <h1 className="text-6xl font-bold text-center mb-4">
+          Gallery
+        </h1>
+
+        <p className="text-center text-[#5C4033] mb-16">
+          Explore the complete collection.
+        </p>
+        <div className="max-w-xl mx-auto mb-10">
+          <input
+            type="text"
+            placeholder="Search artworks..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full px-6 py-4 rounded-lg border border-[#C8A98B] bg-transparent outline-none focus:border-[#8B4513]"
+          />
+        </div>
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setSelectedCategory(filter)}
+              className={`px-6 py-3 rounded-full border transition
+                ${
+                  selectedCategory === filter
+                    ? "bg-[#8B4513] text-white border-[#8B4513]"
+                    : "border-[#C8A98B] hover:bg-[#8B4513] hover:text-white"
+                }`}>
+              {filter}
+            </button>
+          ))}
+        </div>
+        
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
+          {filteredArtworks.map((art, index) => (
+            <Link
+              href={`/artwork/${art.slug}`}
+              key={index}
+              className="group cursor-pointer block mb-8 break-inside-avoid"
+            >
+              <div className="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                <img
+                  src={art.image}
+                  alt={art.title}
+                  className={`w-full object-cover rounded-lg group-hover:scale-105 transition duration-500
+                  ${
+                    index % 3 === 0
+                      ? "h-[550px]"
+                      : index % 3 === 1
+                      ? "h-[400px]"
+                      : "h-[700px]"
+                  }`}
+                />
+              </div>
+
+              <h2 className="text-2xl mt-4">
+                {art.title}
+              </h2>
+
+              <p className="text-[#6B4F3A]">
+                {art.category}
+              </p>
+            </Link>
+          ))}
+        </div>
+
+      </section>
+
+      <Footer />
+    </>
+  );
+}
