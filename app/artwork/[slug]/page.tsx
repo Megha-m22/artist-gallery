@@ -1,22 +1,62 @@
 "use client";
 
-import { useState, use } from "react";
-import { artworks } from "../../../data/artworks";
-import Navbar from "../../../components/Navbar";
-import Footer from "../../../components/Footer";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import supabase from "@/lib/supabase/client";
 
-export default function ArtworkPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type Artwork = {
+  id: number;
+  title: string;
+  category: string;
+  image: string;
+  price: string;
+  medium: string;
+  dimensions: string;
+  year: string;
+  description: string;
+};
+
+export default function ArtworkPage() {
+  const params = useParams();
+  const id = params.slug as string;
+
+  const [artwork, setArtwork] = useState<Artwork | null>(null);
+  const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
 
-  const { slug } = use(params);
+  useEffect(() => {
+    fetchArtwork();
+  }, []);
 
-  const artwork = artworks.find(
-    (art) => art.slug === slug
-  );
+  async function fetchArtwork() {
+    const { data, error } = await supabase
+      .from("artworks")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) {
+      console.error(error);
+    } else {
+      setArtwork(data);
+    }
+
+    setLoading(false);
+  }
+
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <section className="min-h-screen flex items-center justify-center">
+          <h1 className="text-4xl font-bold">Loading...</h1>
+        </section>
+        <Footer />
+      </>
+    );
+  }
 
   if (!artwork) {
     return (
@@ -40,7 +80,6 @@ export default function ArtworkPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 
-          {/* Artwork Image */}
           <div>
             <img
               src={artwork.image}
@@ -50,18 +89,17 @@ export default function ArtworkPage({
             />
           </div>
 
-          {/* Artwork Details */}
           <div>
 
-            <p className="uppercase tracking-[4px] md:tracking-[6px] text-[#8B4513] mb-4 text-sm">
+            <p className="uppercase tracking-[6px] text-[#8B4513] mb-4 text-sm">
               {artwork.category}
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+            <h1 className="text-6xl font-bold mb-6">
               {artwork.title}
             </h1>
 
-            <p className="text-2xl md:text-3xl font-bold text-[#8B4513] mb-8">
+            <p className="text-3xl font-bold text-[#8B4513] mb-8">
               {artwork.price}
             </p>
 
@@ -93,7 +131,7 @@ export default function ArtworkPage({
               href={`https://wa.me/919876543210?text=Hello, I'm interested in the artwork "${artwork.title}".`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-[#8B4513] text-white px-8 py-4 rounded-md hover:bg-[#6F3410] transition"
+              className="inline-block bg-[#8B4513] text-white px-8 py-4 rounded-md hover:bg-[#6F3410]"
             >
               Enquire on WhatsApp
             </a>
@@ -108,7 +146,6 @@ export default function ArtworkPage({
 
       </section>
 
-      {/* Fullscreen Image Modal */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
