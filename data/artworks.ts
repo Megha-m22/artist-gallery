@@ -13,13 +13,13 @@ export type Artwork = {
 };
 
 export const artist = {
-  name: "Anaya Rao",
-  studioName: "Anaya Rao Studio",
+  name: "MILI MESHRAM",
+  studioName: "LEKH.ART",
   email: "studio@anayarao.art",
   phone: "+91 98765 43210",
   whatsapp: "919876543210",
-  location: "Mumbai, India",
-  instagram: "@anayaraostudio",
+  location: "Chhattisgarh, India",
+  instagram: "@lekh.art20",
   statement:
     "Anaya creates contemporary paintings and works on paper that move between memory, landscape, botanical forms, and quiet interior emotion.",
   bio:

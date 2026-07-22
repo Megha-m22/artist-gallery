@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import supabase from "@/lib/supabase/client";
+import toast from "react-hot-toast";
 
 export default function AddArtworkPage() {
   const [formData, setFormData] = useState({
@@ -37,7 +38,7 @@ export default function AddArtworkPage() {
 
     try {
       if (!formData.image) {
-        setMessage("Please select an image.");
+        toast.error("Please select an image.");
         setLoading(false);
         return;
       }
@@ -76,7 +77,7 @@ export default function AddArtworkPage() {
       const result = await response.json();
 
       if (result.success) {
-        setMessage("Artwork added successfully!");
+        toast.success("Artwork added successfully!");
 
         setFormData({
           title: "",
@@ -89,11 +90,11 @@ export default function AddArtworkPage() {
           image: null,
         });
       } else {
-        setMessage("Failed to save artwork.");
+        toast.error("Failed to save artwork.");
       }
     } catch (err) {
       console.error(err);
-      setMessage("Something went wrong.");
+      toast.error("Something went wrong.");
     }
 
     setLoading(false);
@@ -246,12 +247,7 @@ export default function AddArtworkPage() {
         >
           {loading ? "Saving..." : "Save Artwork"}
         </button>
-
-        {message && (
-          <p className="font-semibold mt-4">
-            {message}
-          </p>
-        )}
+        
       </form>
     </section>
   );

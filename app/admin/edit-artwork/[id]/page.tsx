@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import supabase from "@/lib/supabase/client";
+import toast from "react-hot-toast";
 
 type Artwork = {
   id: number;
@@ -93,12 +94,12 @@ export default function EditArtworkPage() {
 
         if (error) throw error;
 
-        alert("Artwork updated successfully!");
+        toast.success("Artwork updated successfully!");
 
         router.push("/admin/dashboard");
     } catch (err) {
         console.error(err);
-        alert("Failed to update artwork.");
+        toast.error("Failed to update artwork.");
     }
    }
 

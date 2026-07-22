@@ -17,7 +17,7 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.8 }}
       >
-        Contemporary Art Gallery
+        MILI MESHRAM
       </motion.p>
 
       <motion.h1
@@ -26,7 +26,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8 }}
       >
-        Art That Speaks Beyond Words
+        LEKH.ART
       </motion.h1>
 
       <motion.p
@@ -35,8 +35,13 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
       >
-        Discover original artworks that capture emotions,
-        stories, and imagination.
+        <span className="font-semibold">
+          Minimal Strokes. Maximum Impact.
+        </span>
+        <br />
+        <br />
+        Discover unique artworks inspired by nature, emotion, and modern
+        expression.
       </motion.p>
 
       <motion.div

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabase/client";
+import toast from "react-hot-toast";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -28,22 +29,31 @@ export default function LoginPage() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
 
+    console.log("Login button clicked");
+
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
+    console.log("Trying to sign in...");
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
     });
+
+    console.log("Supabase response:", { data, error });
 
     setLoading(false);
 
     if (error) {
-      alert(error.message);
-      return;
+        toast.error(error.message);
+        return;
     }
 
+    console.log("Login successful");
+    toast.success("Welcome back!");
+
     router.replace("/admin/dashboard");
-  }
+    }
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-[#F4E3D3]">
